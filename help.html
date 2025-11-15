@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SecureChat - Guia de Uso</title>
+    <script src="https://cdn.jsdelivr.net/npm/crypto-js@4.1.1/crypto-js.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1e3c72, #2a5298);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .header {
+            background: #2c3e50;
+            color: white;
+            padding: 20px;
+            text-align: center;
+            position: relative;
+        }
+        
+        .header h1 {
+            font-size: 28px;
+            margin-bottom: 5px;
+        }
+        
+        .header p {
+            font-size: 16px;
+            opacity: 0.9;
+        }
+        
+        .content {
+            display: flex;
+            flex: 1;
+            overflow: hidden;
+        }
+        
+        .guide-panel {
+            flex: 1;
+            padding: 30px;
+            background: #f8f9fa;
+            overflow-y: auto;
+        }
+        
+        .demo-panel {
+            width: 40%;
+            padding: 25px;
+            background: #2c3e50;
+            color: white;
+            border-left: 1px solid #1a252f;
+        }
+        
+        .section {
+            margin-bottom: 30px;
+            padding: 20px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+        
+        .section-title {
+            font-size: 22px;
+            color: #2c3e50;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #3498db;
+        }
+        
+        .step {
+            display: flex;
+            margin-bottom: 20px;
+            background: #f1f8ff;
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 4px solid #3498db;
+        }
+        
+        .step-number {
+            background: #3498db;
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+        
+        .step-content h4 {
+            margin-bottom: 8px;
+            color: #2c3e50;
+        }
+        
+        .security-tip {
+            background: #fff3cd;
+            padding: 15px;
+            border-radius: 8px;
+            border: 1px solid #ffeaa7;
+            margin: 15px 0;
+            font-size: 14px;
+        }
+        
+        .security-tip h4 {
+            color: #856404;
+            margin-bottom: 8px;
+        }
+        
+        ol, ul {
+            margin-left: 20px;
+            margin-top: 10px;
+        }
+        
+        li {
+            margin: 8px 0;
+        }
+        
+        .highlight {
+            background: #fff3cd;
+            padding: 2px 5px;
+            border-radius: 3px;
+            font-weight: 600;
+        }
+        
+        .demo-title {
+            font-size: 20px;
+            margin-bottom: 20px;
+            color: #3498db;
+            text-align: center;
+        }
+        
+        .demo-step {
+            background: rgba(255,255,255,0.1);
+            padding: 12px;
+            margin-bottom: 10px;
+            border-radius: 6px;
+            font-size: 14px;
+        }
+        
+        .demo-step strong {
+            color: #3498db;
+        }
+        
+        .btn {
+            background: #3498db;
+            color: white;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            transition: background 0.3s;
+            display: inline-block;
+            margin-top: 15px;
+        }
+        
+        .btn:hover {
+            background: #2980b9;
+        }
+        
+        .btn-primary {
+            background: #2ecc71;
+        }
+        
+        .btn-primary:hover {
+            background: #27ae60;
+        }
+        
+        .crypto-info {
+            background: #e8f4fd;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+            font-size: 14px;
+        }
+        
+        .crypto-info h4 {
+            color: #2980b9;
+            margin-bottom: 8px;
+        }
+        
+        @media (max-width: 768px) {
+            .content {
+                flex-direction: column;
+            }
+            
+            .demo-panel {
+                width: 100%;
+                border-left: none;
+                border-top: 1px solid #1a252f;
+            }
+            
+            .step {
+                flex-direction: column;
+            }
+            
+            .step-number {
+                margin-bottom: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Help SecureChat</h1>
+            <p>Guia Completo de Uso - Criptografia Avançada de Ponta a Ponta</p>
+        </div>
+        
+        <div class="content">
+            <div class="guide-panel">
+                <div class="section">
+                    <h3 class="section-title">🔐 Como Funciona a Criptografia</h3>
+                    <p>O SecureChat utiliza criptografia de ponta a ponta com múltiplas camadas de segurança. Isso significa que apenas você e seu contato podem ler as mensagens - nem mesmo os servidores (neste caso, seu navegador) podem acessar o conteúdo.</p>
+                    
+                    <div class="crypto-info">
+                        <h4>Algoritmos Utilizados:</h4>
+                        <ul>
+                            <li><strong>AES-256:</strong> Criptografia simétrica de alto nível (padrão militar)</li>
+                            <li><strong>PBKDF2:</strong> Derivação segura de chaves com proteção contra ataques de força bruta</li>
+                            <li><strong>SHA-256:</strong> Função hash para verificação de integridade</li>
+                            <li><strong>IV Aleatório:</strong> Vetor de inicialização único para cada sessão</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="section">
+                    <h3 class="section-title">📌 Passo a Passo para Uso</h3>
+                    
+                    <div class="step">
+                        <div class="step-number">1</div>
+                        <div class="step-content">
+                            <h4>Configuração Inicial</h4>
+                            <p>Preencha seu nome de usuário e crie uma <span class="highlight">frase de segurança forte</span> (mínimo 8 caracteres). Esta frase é crucial para gerar suas chaves criptográficas.</p>
+                            <p><strong>Dica:</strong> Use uma combinação de letras maiúsculas, minúsculas, números e símbolos.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">2</div>
+                        <div class="step-content">
+                            <h4>Gerar Chaves Criptográficas</h4>
+                            <p>Clique no botão "Gerar Chaves Criptográficas". O sistema criará três componentes essenciais:</p>
+                            <ul>
+                                <li><strong>Chave Pública:</strong> Pode ser compartilhada com seu contato</li>
+                                <li><strong>Chave Privada:</strong> Nunca deve ser compartilhada (armazenada localmente)</li>
+                                <li><strong>Chave de Sessão:</strong> Usada para criptografar as mensagens</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">3</div>
+                        <div class="step-content">
+                            <h4>Compartilhar Chave Pública</h4>
+                            <p>Após gerar as chaves, vá para a aba "Chaves" e copie sua <span class="highlight">Chave Pública</span>. Envie esta chave para seu contato através de um canal seguro (pessoalmente, por telefone, etc.).</p>
+                            <p><strong>Atenção:</strong> A segurança depende de você garantir que está compartilhando a chave com a pessoa certa!</p>
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">4</div>
+                        <div class="step-content">
+                            <h4>Obter Chave Pública do Contato</h4>
+                            <p>Peça para seu contato gerar suas próprias chaves e enviar a <span class="highlight">chave pública</span> para você.</p>
+                            <p>Quando receber, clique em "Iniciar Conversa" e cole a chave pública do seu contato.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">5</div>
+                        <div class="step-content">
+                            <h4>Iniciar Conversa Segura</h4>
+                            <p>Agora vocês estão conectados com criptografia de ponta a ponta! Todas as mensagens serão automaticamente criptografadas antes de serem "enviadas" e descriptografadas ao serem "recebidas".</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="section">
+                    <h3 class="section-title">⚠️ Importante: Segurança</h3>
+                    
+                    <div class="security-tip">
+                        <h4>Regras de Ouro para Segurança Máxima:</h4>
+                        <ol>
+                            <li><strong>Nunca compartilhe sua frase de segurança</strong> - ela é usada para gerar suas chaves privadas</li>
+                            <li><strong>Verifique a identidade</strong> da pessoa antes de compartilhar chaves públicas</li>
+                            <li><strong>Use frases de segurança fortes</strong> e únicas (não use senhas de outros serviços)</li>
+                            <li><strong>As chaves são geradas localmente</strong> - nenhum dado é enviado para servidores</li>
+                            <li><strong>Feche o navegador</strong> quando terminar de usar para limpar as chaves da memória</li>
+                        </ol>
+                    </div>
+                    
+                    <p>Este sistema é tão seguro quanto a forma como você gerencia suas chaves. Lembre-se: <span class="highlight">a segurança é uma responsabilidade compartilhada</span> entre você e seu contato.</p>
+                </div>
+                
+                <div class="section">
+                    <h3 class="section-title">❓ Perguntas Frequentes</h3>
+                    
+                    <div class="step">
+                        <div class="step-number">?</div>
+                        <div class="step-content">
+                            <h4>As mensagens são realmente seguras?</h4>
+                            <p>Sim. Todas as mensagens são criptografadas localmente em seu navegador usando AES-256 antes de qualquer "transmissão". Mesmo que alguém intercepte os dados, eles aparecerão como texto aleatório sem sentido.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">?</div>
+                        <div class="step-content">
+                            <h4>O que acontece se eu esquecer minha frase de segurança?</h4>
+                            <p>Você não poderá mais acessar suas mensagens criptografadas. Não há recuperação possível, pois as chaves são derivadas exclusivamente da sua frase de segurança.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">?</div>
+                        <div class="step-content">
+                            <h4>Posso usar em múltiplos dispositivos?</h4>
+                            <p>Não diretamente. Cada instância gera suas próprias chaves. Para usar em outro dispositivo, você precisaria gerar novas chaves e compartilhar novamente as chaves públicas com seu contato.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="demo-panel">
+                <h3 class="demo-title">🎯 Simulação de Uso</h3>
+                
+                <div class="demo-step">
+                    <strong>Passo 1:</strong> Você configura "Ana" como nome e "MinhaFraseSegura123!" como frase de segurança
+                </div>
+                
+                <div class="demo-step">
+                    <strong>Passo 2:</strong> Clica em "Gerar Chaves" - sistema cria suas chaves criptográficas
+                </div>
+                
+                <div class="demo-step">
+                    <strong>Passo 3:</strong> Copia sua chave pública: <span style="font-size: 12px;">Um0xOjAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDA6YWE=</span>
+                </div>
+                
+                <div class="demo-step">
+                    <strong>Passo 4:</strong> Envia esta chave para seu amigo Pedro por WhatsApp
+                </div>
+                
+                <div class="demo-step">
+                    <strong>Passo 5:</strong> Pedro gera suas chaves e envia a chave pública dele para você
+                </div>
+                
+                <div class="demo-step">
+                    <strong>Passo 6:</strong> Você cola a chave pública do Pedro e clica em "Iniciar Conversa"
+                </div>
+                
+                <div class="demo-step">
+                    <strong>Passo 7:</strong> Digita "Olá Pedro, como vai?" e clica em "Enviar"
+                </div>
+                
+                <div class="demo-step">
+                    <strong>Resultado:</strong> A mensagem é criptografada como: <span style="font-size: 12px;">{"data":"U2FsdGVkX1/P5...","hash":"a1b2c3...","senderHash":"..."}</span>
+                </div>
+                
+                <div class="demo-step">
+                    <strong>Segurança:</strong> Apenas Pedro pode descriptografar esta mensagem com sua chave privada
+                </div>
+                
+                <button class="btn btn-primary" style="margin-top: 20px; width: 100%;">Começar a Usar</button>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

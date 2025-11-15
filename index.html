@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SecureChat - Criptografia Avançada</title>
+    <script src="https://cdn.jsdelivr.net/npm/crypto-js@4.1.1/crypto-js.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>SecureChat</h1>
+            <p>Sistema de Criptografia Avançada de Ponta a Ponta</p>
+        </div>
+        
+        <div class="content">
+            <div class="setup-panel">
+                <div class="tabs">
+                    <div class="tab active" data-tab="setup">Configuração</div>
+                    <div class="tab" data-tab="keys">Chaves</div>
+                    <div class="tab" data-tab="info">Informações</div>
+                </div>
+                
+                <div class="tab-content active" id="setup">
+                    <h3 class="setup-title">Configuração Inicial</h3>
+                    
+                    <div class="form-group">
+                        <label for="username">Seu Nome de Usuário</label>
+                        <input type="text" id="username" placeholder="Digite seu nome...">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="passphrase">Frase de Segurança (8 ou + caracteres, letras e numeros)</label>
+                        <input type="password" id="passphrase" placeholder="Digite uma frase segura...">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="confirm-passphrase">Confirme a Frase de Segurança</label>
+                        <input type="password" id="confirm-passphrase" placeholder="Confirme a frase...">
+                    </div>
+                    
+                    <button id="generate-keys" class="btn btn-primary">Gerar Chaves Criptográficas</button>
+                    
+                    <div class="security-info">
+                        <strong>Segurança:</strong>
+                        <ul>
+                            <li>Use uma frase de segurança forte e única</li>
+                            <li>Nunca compartilhe sua frase de segurança</li>
+                            <li>As chaves são geradas localmente, sem envio ao servidor</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="tab-content" id="keys">
+                    <h3 class="setup-title">Chaves Criptográficas</h3>
+                    
+                    <div class="form-group">
+                        <label>Chave Pública (compartilhe com seu contato)</label>
+                        <div id="public-key" class="key-display">Aguardando geração de chaves...</div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Chave Privada (nunca compartilhe!)</label>
+                        <div id="private-key" class="key-display">**********</div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Chave de Sessão</label>
+                        <div id="session-key" class="key-display">**********</div>
+                    </div>
+                    
+                    <button id="copy-public" class="btn">Copiar Chave Pública</button>
+                    <button id="start-chat" class="btn btn-primary" style="margin-top: 15px;">Iniciar Conversa</button>
+                </div>
+                
+                <div class="tab-content" id="info">
+                    <h3 class="setup-title">Sobre a Criptografia</h3>
+                    
+                    <div class="security-info">
+                        <strong>Método de Criptografia:</strong>
+                        <ul>
+                            <li><strong>AES-256:</strong> Criptografia simétrica de alto nível</li>
+                            <li><strong>Derivação de Chave PBKDF2:</strong> Proteção contra ataques de força bruta</li>
+                            <li><strong>Hash SHA-256:</strong> Verificação de integridade</li>
+                            <li><strong>IV Aleatório:</strong> Prevenção de padrões de criptografia</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="security-info">
+                        <strong>Instruções de Uso:</strong>
+                        <ol>
+                            <li>Configure seu nome e frase de segurança</li>
+                            <li>Gere suas chaves criptográficas</li>
+                            <li>Compartilhe sua chave pública com seu contato</li>
+                            <li>Seu contato deve usar o mesmo programa e chave pública</li>
+                            <li>Inicie a conversa segura</li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="chat-panel">
+                <div class="chat-header">
+                    <div class="chat-title">Conversa Segura</div>
+                    <div class="status-indicator">
+                        <div class="status-dot"></div>
+                        <span>Conectado e seguro</span>
+                    </div>
+                </div>
+                
+                <div class="messages" id="messages">
+                    <div class="message received">
+                        <div class="message-header">Sistema • Agora</div>
+                        <div class="message-content">Bem-vindo ao SecureChat! Sua conexão está criptografada com AES-256. Você pode começar a conversar com segurança.</div>
+                    </div>
+                </div>
+                
+                <div class="input-area">
+                    <input type="text" id="message-input" placeholder="Digite sua mensagem...">
+                    <button id="send-message" class="btn btn-primary">Enviar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    
+</body>
+</html>
